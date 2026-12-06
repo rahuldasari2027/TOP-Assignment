@@ -1,0 +1,5 @@
+let
+    Source = MySQL.Database("localhost", "recharge_usage_db", [Query="SELECT * FROM subscribers"]),
+    Filtered = Table.SelectRows(Source, each [circle] = selected_circle)
+in
+    Filtered
